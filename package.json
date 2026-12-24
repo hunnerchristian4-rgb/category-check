@@ -1,0 +1,49 @@
+{
+  "name": "category-check",
+  "version": "0.1.0",
+  "description": "Zero-dependency answer validation for letter/category word games: normalization, letter checks, one-typo tolerance, and split scoring for matching answers.",
+  "type": "module",
+  "main": "./src/index.cjs",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "require": "./src/index.cjs",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "example": "node examples/basic.js",
+    "example:cjs": "node examples/commonjs.cjs",
+    "example:round": "node examples/score-a-round.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "word-game",
+    "validation",
+    "normalization",
+    "edit-distance",
+    "levenshtein",
+    "typo-tolerance",
+    "scoring",
+    "categories",
+    "scattergories",
+    "zero-dependency"
+  ],
+  "author": "Hunter Christian Smith",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
