@@ -45,5 +45,13 @@
   "license": "MIT",
   "engines": {
     "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hunnerchristian4-rgb/category-check.git"
+  },
+  "homepage": "https://github.com/hunnerchristian4-rgb/category-check#readme",
+  "bugs": {
+    "url": "https://github.com/hunnerchristian4-rgb/category-check/issues"
   }
 }

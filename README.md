@@ -2,12 +2,31 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
+[![Tests](https://github.com/hunnerchristian4-rgb/category-check/actions/workflows/ci.yml/badge.svg)](https://github.com/hunnerchristian4-rgb/category-check/actions/workflows/ci.yml)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 [![ESM + CommonJS](https://img.shields.io/badge/module-ESM%20%2B%20CJS-informational.svg)](#install)
 [![TypeScript types included](https://img.shields.io/badge/types-included-blue.svg)](src/index.d.ts)
 
-Zero-dependency answer validation for letter/category word games — the
-"one letter, every category, matching answers split the points" kind.
+**Zero-dependency answer validation and split scoring for "one letter, every category" word games.**
+
+```js
+import { normalizeAnswer, isTypoMatch, splitScore } from 'category-check';
+
+normalizeAnswer('  The Café  ');   // 'cafe'
+isTypoMatch('bananna', 'banana');  // true  — one typo forgiven in 6+ letter words
+isTypoMatch('apples', 'apple');    // false — never in short words
+splitScore(1); // 10 (unique)   splitScore(2); // 5   splitScore(3); // 2
+// groupAnswers: banana → 2 players, 5 points each · bagel → 1 player, 10 points
+```
+
+## Install
+
+```sh
+npm install category-check   # once published to npm — not live yet
+git clone https://github.com/hunnerchristian4-rgb/category-check && cd category-check && npm test   # works today
+```
+
+Runnable samples: [`examples/basic.js`](examples/basic.js) · [`examples/score-a-round.js`](examples/score-a-round.js) · [`examples/commonjs.cjs`](examples/commonjs.cjs)
 
 It handles the fiddly parts that every such game re-implements badly:
 
@@ -27,11 +46,7 @@ Pure JavaScript, no dependencies, works in Node ≥ 18 and in browsers via
 any bundler. ESM and CommonJS entry points share a single implementation,
 and TypeScript types are included.
 
-## Install
-
-```sh
-npm install category-check
-```
+## Import (ESM + CommonJS)
 
 ```js
 // ESM
@@ -305,6 +320,10 @@ npm run example    # run the basic example
 There are no dependencies to install — `npm install` only fetches the
 package itself. Contributions welcome; see
 [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Topics
+
+`word-game` `validation` `normalization` `edit-distance` `levenshtein` `typo-tolerance` `scoring` `categories` `scattergories` `zero-dependency` `esm` `commonjs` `typescript`
 
 ## License
 
