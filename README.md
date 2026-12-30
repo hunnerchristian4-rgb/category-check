@@ -310,6 +310,47 @@ node examples/commonjs.cjs     # createChecker via require()
 node examples/score-a-round.js # scoring a full round
 ```
 
+### Cancel duplicates and reward alliteration
+
+[Run the multiplayer recipe](examples/house-rules.js) with
+`node examples/house-rules.js` from this checkout. No install or build is needed.
+To use the same file in a browser, save the following as `round.html` at the
+repository root, serve that directory over HTTP, and open the page with the
+console visible. The import map loads the published module from jsDelivr;
+the Node example uses the local package instead.
+
+```html
+<!doctype html>
+<title>Round scores</title>
+<script type="importmap">
+  { "imports": { "category-check": "https://cdn.jsdelivr.net/npm/category-check@0.1.0/+esm" } }
+</script>
+<script type="module" src="./examples/house-rules.js"></script>
+```
+
+These are **house rules**, not changes to `scoreRound`. The recipe uses
+`groupKey` and the group counts so differently capitalized answers cancel
+*before* any bonus. A valid unique answer keeps its score and gets two extra
+points if it has at least two words and every word in the normalized group
+key starts with the round letter. The bonus is included in `points`.
+
+For B, Jo and Kim both submitted “banana bread”, Lee chose “Bagel”, Sam's
+“Apple” has the wrong letter, and Pat's “Blueberry Buckle” earns the bonus.
+The recipe prints this array in submission order:
+
+```json
+[
+  {"player":"Jo","points":0,"bonus":0},
+  {"player":"Kim","points":0,"bonus":0},
+  {"player":"Lee","points":10,"bonus":0},
+  {"player":"Sam","points":0,"bonus":0},
+  {"player":"Pat","points":12,"bonus":2}
+]
+```
+
+Replace `wordlist.food` with your own answers. If you rename the category,
+change `category` in the round options to match it.
+
 ## Development
 
 ```sh
